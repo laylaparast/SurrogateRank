@@ -117,10 +117,12 @@ weights for significant markers screened. If \code{TRUE}, weights for all marker
 that, if normalised weights are required, these will only be returned for significant markers, and raw
 weights will be returned in a second column.}
 
-\item{weight.mode}{character giving the type of weighting to return. One of
+\item{weight.mode}{character giving the type of weighting to return. The final weight of each marker is the
+product of a strength component, set by \code{weight.mode}, and a precision component, given by the sum over
+studies of the inverse total variances, i.e. sum_m 1 / (sigma^2_m + tau^2). One of
 \code{c("diff.epsilon", "inverse.delta", or "none")}. The default is \code{"diff.epsilon"}, which calculates
-weights as the proportion of the interval between 0 and epsilon.study cut by the absolute value of delta,
-therefore giving delta = 0 a weight of 1 and delta = epsilon.study a weight of 0. Another option is
+the strength component as the proportion of the interval between 0 and epsilon.meta cut by the absolute value of the pooled delta,
+therefore giving delta = 0 a weight of 1 and delta = epsilon.meta a weight of 0. Another option is
 \code{"inverse.delta"} where the weights are determined by taking the inverse of the absolute values of delta.
 When \code{"none"}, the weights are set to 1 for every marker.}
 
@@ -133,8 +135,8 @@ value 15.}
 \item{screen.plot.point.estimate}{logical flag. If \code{FALSE} (default), uses the \code{screen.plot.topN} argument to determine how many
 markers to display on the screen plot. Otherwise, plots all the markers with a point estimate within the equivalence region.}
 
-\item{normalise.weights}{logical flag. If \code{TRUE} (default), the weights are normalised by the sum of
-all the weights such that the maximum weight is 1, which can help with interpretability.}
+\item{normalise.weights}{logical flag. If \code{TRUE} (default), the weights are divided by the maximum
+weight such that the maximum weight is 1, which can help with interpretability.}
 
 \item{return.forest.plot}{logical flag. If \code{TRUE} (default), a forest plot of the effect sizes for the
 combined signature across studies, with its meta-analysis summary measure and prediction interval, will be included in the output.}
